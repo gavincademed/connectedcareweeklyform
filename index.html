@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connected Care · Weekly Friday Update</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,400..900,0..100,0..1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --shadow-navy:#070C15; --deep:#11294A; --hero:#21466F; --lift:#4A98D2; --mist:#DCE7F2;
+    --accent:#41B8CA; --accent-ink:#2A72B0; --accent-2:#4A98D2;
+    --soft-white:#F8FAFC; --cool-gray:#E8EDF2; --charcoal:#253746;
+    --ink:#0B1320; --ink-soft:#41546B; --ink-inv:#F8FAFC;
+    --surface-light:#F4F7FB; --surface-card:#FFFFFF;
+    --line:rgba(19,41,70,0.10);
+    --northshore-sand:#C9A77C; --northshore-sand-ink:#A87C42; --volcanic-sand:#F4EFE7; --aside:#7A8694;
+    --grad-signal:linear-gradient(118deg,#070C15 0%,#21466F 38%,#4A98D2 80%,#41B8CA 100%);
+    --shadow-soft:0 1px 2px rgba(18,35,64,.04),0 8px 30px rgba(18,35,64,.06);
+    --shadow-lift:0 2px 6px rgba(18,35,64,.06),0 22px 50px rgba(18,35,64,.12);
+    --ease-settle:cubic-bezier(0.22,1,0.36,1); --ease-out:cubic-bezier(0.20,0.70,0.30,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--surface-light);color:var(--ink);font-family:'Inter',-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.55;padding:0 0 90px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+  header{position:relative;overflow:hidden;border-radius:0 0 22px 22px;background:var(--grad-signal);padding:62px 28px 40px;text-align:center;margin-bottom:36px;box-shadow:var(--shadow-lift)}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--mist);margin-bottom:16px}
+  h1{font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.04;letter-spacing:-.022em;color:var(--soft-white)}
+  h1 .emph{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:1.06em;color:var(--accent)}
+  .sub{color:var(--mist);font-size:1rem;margin:16px auto 0;max-width:530px}
+
+  .meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+  .meta-row .field{flex:1;min-width:200px}
+  label{display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+  .req{color:var(--accent-ink)}
+  input,select,textarea{width:100%;font-family:'Inter',sans-serif;font-size:1rem;color:var(--ink);background:var(--surface-card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .15s var(--ease-out),box-shadow .15s var(--ease-out)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(65,184,202,.14)}
+  textarea{resize:vertical;min-height:92px}
+
+  section.block{background:var(--surface-card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;margin-bottom:22px;box-shadow:var(--shadow-soft)}
+  section.block h2{font-family:'Inter',sans-serif;font-weight:700;font-size:1.4rem;letter-spacing:-.018em;margin-bottom:5px;display:flex;align-items:baseline;gap:12px}
+  section.block h2 .num{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:500;color:var(--accent-ink);letter-spacing:.1em}
+  .block-hint{color:var(--ink-soft);font-size:.92rem;margin-bottom:22px}
+  .field{margin-bottom:18px}
+  .field:last-child{margin-bottom:0}
+
+  .acct{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:18px;margin-bottom:14px;background:var(--volcanic-sand)}
+  .acct-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .acct-head span{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+
+  .addbtn{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);background:none;border:1px dashed var(--accent-ink);border-radius:10px;padding:11px 16px;cursor:pointer;width:100%;transition:.15s var(--ease-out)}
+  .addbtn:hover{background:var(--accent-ink);color:var(--soft-white);border-style:solid}
+
+  .followups-grid{display:flex;flex-direction:column;gap:10px}
+  .fu-row{display:flex;gap:10px;align-items:center}
+  .fu-num{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;color:var(--accent-ink);min-width:22px}
+
+  .submit{font-family:'Inter',sans-serif;font-weight:600;font-size:1.05rem;color:var(--soft-white);background:var(--deep);border:none;border-radius:12px;padding:16px 40px;cursor:pointer;width:100%;margin-top:8px;transition:.15s var(--ease-out)}
+  .submit:hover{background:var(--accent-ink)}
+  .submit:active{transform:scale(.99)}
+  .submit:disabled{opacity:.5;cursor:not-allowed}
+  .status{text-align:center;margin-top:18px;font-size:.92rem;min-height:22px}
+  .status.ok{color:var(--accent-ink)}
+  .status.err{color:#b3402f}
+
+  .done{display:none;text-align:center;padding:80px 20px}
+  .done h2{font-family:'Inter',sans-serif;font-weight:700;font-size:2.2rem;letter-spacing:-.02em;margin-bottom:14px}
+  .done h2 .emph{font-family:'Fraunces',serif;font-style:italic;font-weight:600;color:var(--accent-ink)}
+  .done p{color:var(--ink-soft)}
+  .removebtn{background:none;border:none;color:#b3402f;font-size:.7rem;font-family:'JetBrains Mono',monospace;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
+  .footnote{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--aside);margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">CADE Connected Care · California</div>
+    <h1>Weekly <span class="emph">Friday</span> Update</h1>
+    <p class="sub">Wrap the week and set next week's focus. This feeds Monday's 30 minute review: top accounts, accounts you are pursuing, and follow ups.</p>
+  </header>
+
+  <form id="form">
+    <div class="meta-row">
+      <div class="field">
+        <label>Your name <span class="req">*</span></label>
+        <select name="rep" required>
+          <option value="">Select...</option>
+          <option>Josh Powell</option>
+          <option>Aurelio</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Week ending (Friday) <span class="req">*</span></label>
+        <input type="date" name="weekEnding" required>
+      </div>
+    </div>
+
+    <section class="block">
+      <h2><span class="num">01</span> Last week, where you ended</h2>
+      <p class="block-hint">What got done. Wins, stalls, and where each top account landed.</p>
+      <div class="field">
+        <label>Wins this week</label>
+        <textarea name="wins" placeholder="Closed, enrolled, demos booked, verbal yeses..."></textarea>
+      </div>
+      <div class="field">
+        <label>What stalled or got blocked</label>
+        <textarea name="blocked" placeholder="Where you got stuck and what you need help with Monday..."></textarea>
+      </div>
+      <div class="field">
+        <label>Patients enrolled / added this week</label>
+        <input type="text" name="enrolled" placeholder="e.g. 14 added across 3 practices">
+      </div>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">02</span> Top accounts, current status</h2>
+      <p class="block-hint">The handful of deals driving the pipeline. One card each. We walk these first Monday.</p>
+      <div id="topAccounts"></div>
+      <button type="button" class="addbtn" onclick="addAccount('topAccounts','Top account')">+ Add top account</button>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">03</span> New accounts pursuing this week</h2>
+      <p class="block-hint">Fresh names you are pursuing with genuine interest. Where they came from and the next step.</p>
+      <div id="newAccounts"></div>
+      <button type="button" class="addbtn" onclick="addAccount('newAccounts','New account')">+ Add account</button>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">04</span> Top 5 follow ups for next week</h2>
+      <p class="block-hint">Who you owe a touch and by when. Pulled from OnePageCRM if that is where you track.</p>
+      <div class="followups-grid">
+        <div class="fu-row"><span class="fu-num">1</span><input type="text" name="followups" placeholder="Account, action, by when"></div>
+        <div class="fu-row"><span class="fu-num">2</span><input type="text" name="followups" placeholder="Account, action, by when"></div>
+        <div class="fu-row"><span class="fu-num">3</span><input type="text" name="followups" placeholder="Account, action, by when"></div>
+        <div class="fu-row"><span class="fu-num">4</span><input type="text" name="followups" placeholder="Account, action, by when"></div>
+        <div class="fu-row"><span class="fu-num">5</span><input type="text" name="followups" placeholder="Account, action, by when"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">05</span> Next week, where you are focusing</h2>
+      <p class="block-hint">Your top 3 priorities. This is the agenda we build Monday's plan around.</p>
+      <div class="field">
+        <label>Top 3 priorities for next week</label>
+        <textarea name="priorities" placeholder="1.&#10;2.&#10;3."></textarea>
+      </div>
+      <div class="field">
+        <label>Anything you need from Gavin / the team</label>
+        <textarea name="needs" placeholder="Approvals, intros, pricing questions, compliance check..."></textarea>
+      </div>
+    </section>
+
+    <button type="submit" class="submit" id="submitBtn">Submit weekly update</button>
+    <div class="status" id="status"></div>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Sent. <span class="emph">See you Monday.</span></h2>
+    <p>Your update is in the sheet. Gavin will run the review off this.</p>
+  </div>
+
+  <p class="footnote">CADE Medical · Equipping providers to deliver better patient care</p>
+</div>
+
+<script>
+  // ====== CONFIG: paste your Apps Script Web App URL here ======
+  const ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+  // =============================================================
+
+  function addAccount(containerId, labelPrefix){
+    const c = document.getElementById(containerId);
+    const n = c.children.length + 1;
+    const div = document.createElement('div');
+    div.className = 'acct';
+    div.innerHTML = `
+      <div class="acct-head">
+        <span>${labelPrefix} ${n}</span>
+        <button type="button" class="removebtn" onclick="this.closest('.acct').remove()">remove</button>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Account name</label><input type="text" name="${containerId}_name" placeholder="Practice / group"></div>
+        <div class="field"><label>Stage</label>
+          <select name="${containerId}_stage">
+            <option value="">Select...</option>
+            <option>New / prospecting</option>
+            <option>Demo scheduled</option>
+            <option>Proposal sent</option>
+            <option>Verbal / negotiating</option>
+            <option>Contract out</option>
+            <option>Live / enrolling</option>
+            <option>Stalled</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Where it stands + next step</label><textarea name="${containerId}_notes" placeholder="Status and the single next action..."></textarea></div>
+    `;
+    c.appendChild(div);
+  }
+
+  addAccount('topAccounts','Top account');
+  addAccount('newAccounts','New account');
+
+  (function(){
+    const d = new Date();
+    const day = d.getDay();
+    const diff = (5 - day + 7) % 7;
+    d.setDate(d.getDate() + diff);
+    document.querySelector('[name=weekEnding]').value = d.toISOString().slice(0,10);
+  })();
+
+  document.getElementById('form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const status = document.getElementById('status');
+    status.className = 'status';
+    status.textContent = '';
+
+    const data = {};
+    new FormData(this).forEach((v,k)=>{
+      if(data[k]){ data[k] += ' || ' + v; } else { data[k] = v; }
+    });
+    data.submittedAt = new Date().toISOString();
+
+    if(ENDPOINT.includes('PASTE_YOUR')){
+      status.className = 'status err';
+      status.textContent = 'Endpoint not set yet. Add your Apps Script URL in the code.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try{
+      await fetch(ENDPOINT, {
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify(data)
+      });
+      document.getElementById('form').style.display='none';
+      document.getElementById('done').style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(err){
+      status.className = 'status err';
+      status.textContent = 'Could not send. Check connection and try again.';
+      btn.disabled = false;
+      btn.textContent = 'Submit weekly update';
+    }
+  });
+</script>
+</body>
+</html>
